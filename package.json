@@ -1,0 +1,79 @@
+{
+  "name": "ygoapp",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "build:desktop": "tsc --noEmit && vite build --mode desktop",
+    "desktop": "npm run build:desktop && electron .",
+    "dist:win": "npm run build:desktop && electron-builder --win --publish never",
+    "release:win": "npm run build:desktop && electron-builder --win --publish always"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "dexie": "^4.0.10",
+    "dexie-react-hooks": "^1.1.7",
+    "dompurify": "^3.2.3",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "marked": "^15.0.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.5",
+    "vite-plugin-pwa": "^0.21.1"
+  },
+  "description": "YGO Deck Lab — banco de cartas, decks, mão inicial e combos de Yu-Gi-Oh!",
+  "author": "Darlon",
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "com.darlon.ygodecklab",
+    "productName": "YGO Deck Lab",
+    "copyright": "Uso pessoal",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist-desktop/**/*",
+      "electron/**/*",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "YGO Deck Lab",
+      "artifactName": "YGO-Deck-Lab-Instalador.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Darlon10",
+        "repo": "ygo-lab",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
+}

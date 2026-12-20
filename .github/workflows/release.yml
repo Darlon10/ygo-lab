@@ -1,0 +1,31 @@
+name: Gerar versão do programa (Windows)
+
+# Cada push na main gera uma versão nova (1.0.<número>) e publica o instalador
+# em Releases. O programa instalado encontra a versão nova sozinho ao abrir.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-windows
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Definir versão
+        run: npm version 1.0.${{ github.run_number }} --no-git-tag-version
+      - name: Gerar e publicar instalador
+        run: npm run release:win
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
