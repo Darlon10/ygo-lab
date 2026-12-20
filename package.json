@@ -69,7 +69,7 @@
         "provider": "github",
         "owner": "Darlon10",
         "repo": "ygo-lab",
-        "releaseType": "release"
+        "releaseType": "draft"
       }
     ]
   },

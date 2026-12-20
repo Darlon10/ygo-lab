@@ -25,7 +25,12 @@ jobs:
       - run: npm ci
       - name: Definir versão
         run: npm version 1.0.${{ github.run_number }} --no-git-tag-version
-      - name: Gerar e publicar instalador
+      - name: Gerar instalador e enviar como rascunho
         run: npm run release:win
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publicar a versão
+        shell: bash
+        run: gh release edit "v1.0.${{ github.run_number }}" --draft=false --latest --target "${{ github.sha }}" -R "${{ github.repository }}"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
